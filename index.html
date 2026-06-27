@@ -1,0 +1,1105 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      The Homie Glass and Railing Inc. — Premium Custom Glass Railings
+    </title>
+    <meta
+      name="description"
+      content="The Homie Glass and Railing Inc. designs and installs premium custom glass railings, balustrades, and partitions. Sleek, modern, frameless glass engineered for the future."
+    />
+    <meta name="author" content="The Homie Glass and Railing Inc." />
+    <meta
+      property="og:title"
+      content="The Homie Glass and Railing Inc. — Premium Custom Glass Railings"
+    />
+    <meta
+      property="og:description"
+      content="Frameless glass railings, balustrades & partitions. Premium custom glass installation across Canada. Call +1 647-292-7866."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          screens: {
+            xs: "420px",
+            sm: "640px",
+            md: "768px",
+            lg: "1024px",
+            xl: "1280px",
+          },
+          extend: {
+            colors: {
+              ink: "#050507",
+              panel: "#0b0b0f",
+              steel: "#15151c",
+              accent: "#FF4D4D",
+              accent2: "#ff2a2a",
+            },
+            fontFamily: {
+              display: ["Orbitron", "sans-serif"],
+              body: ["Space Grotesk", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      :root {
+        --accent: #ff4d4d;
+      }
+      * {
+        -webkit-font-smoothing: antialiased;
+      }
+      body {
+        background: #050507;
+        color: #e8e8ee;
+        font-family: "Space Grotesk", sans-serif;
+        overflow-x: hidden;
+      }
+
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #050507;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(#ff4d4d, #7a1010);
+        border-radius: 10px;
+      }
+
+      /* Entry / loader */
+      #loader {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: #050507;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        transition:
+          opacity 0.8s ease,
+          visibility 0.8s ease;
+      }
+      #loader.hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+      .loader-glass {
+        width: 90px;
+        height: 90px;
+        border: 2px solid rgba(255, 77, 77, 0.25);
+        border-top-color: #ff4d4d;
+        border-radius: 14px;
+        animation: spin 1s linear infinite;
+        box-shadow: 0 0 40px rgba(255, 77, 77, 0.4);
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Glow */
+      .glow-text {
+        text-shadow:
+          0 0 18px rgba(255, 77, 77, 0.55),
+          0 0 40px rgba(255, 77, 77, 0.25);
+      }
+      .glow-btn {
+        box-shadow:
+          0 0 25px rgba(255, 77, 77, 0.45),
+          inset 0 0 12px rgba(255, 77, 77, 0.2);
+      }
+      .glow-btn:hover {
+        box-shadow:
+          0 0 45px rgba(255, 77, 77, 0.8),
+          inset 0 0 20px rgba(255, 77, 77, 0.35);
+      }
+
+      /* Glassmorphism */
+      .glass {
+        background: rgba(20, 20, 28, 0.45);
+        backdrop-filter: blur(18px) saturate(140%);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .glass-card {
+        transition:
+          transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+          box-shadow 0.5s,
+          border-color 0.5s;
+        transform-style: preserve-3d;
+      }
+      .glass-card:hover {
+        transform: translateY(-10px) rotateX(6deg);
+        border-color: rgba(255, 77, 77, 0.55);
+        box-shadow: 0 30px 60px -20px rgba(255, 77, 77, 0.35);
+      }
+
+      /* Grid background */
+      .cyber-grid {
+        background-image:
+          linear-gradient(rgba(255, 77, 77, 0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 77, 77, 0.06) 1px, transparent 1px);
+        background-size: 60px 60px;
+        mask-image: radial-gradient(
+          ellipse 80% 60% at 50% 40%,
+          #000 40%,
+          transparent 100%
+        );
+      }
+
+      /* Floating */
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-18px);
+        }
+      }
+      .floaty {
+        animation: float 6s ease-in-out infinite;
+      }
+      .floaty.delay {
+        animation-delay: -3s;
+      }
+
+      /* Reveal on scroll */
+      .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition:
+          opacity 0.9s ease,
+          transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* Animated gradient blobs */
+      .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(90px);
+        opacity: 0.5;
+        pointer-events: none;
+      }
+
+      /* Marquee */
+      @keyframes marquee {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      .marquee {
+        animation: marquee 22s linear infinite;
+      }
+
+      .nav-link {
+        position: relative;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -6px;
+        height: 2px;
+        width: 0;
+        background: #ff4d4d;
+        transition: width 0.3s;
+      }
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      /* ===== Mobile menu ===== */
+      #mobile-menu {
+        transform: translateX(100%);
+        transition:
+          transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+          opacity 0.4s ease;
+        opacity: 0;
+        visibility: hidden;
+      }
+      #mobile-menu.open {
+        transform: translateX(0);
+        opacity: 1;
+        visibility: visible;
+      }
+      #mobile-menu a {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.5s ease,
+          transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      #mobile-menu.open a {
+        opacity: 1;
+        transform: none;
+      }
+      #mobile-menu.open a:nth-child(1) {
+        transition-delay: 0.12s;
+      }
+      #mobile-menu.open a:nth-child(2) {
+        transition-delay: 0.18s;
+      }
+      #mobile-menu.open a:nth-child(3) {
+        transition-delay: 0.24s;
+      }
+      #mobile-menu.open a:nth-child(4) {
+        transition-delay: 0.3s;
+      }
+      #mobile-menu.open .mm-cta {
+        transition-delay: 0.36s;
+      }
+
+      /* Hamburger icon */
+      .burger {
+        width: 26px;
+        height: 18px;
+        position: relative;
+      }
+      .burger span {
+        position: absolute;
+        left: 0;
+        height: 2px;
+        width: 100%;
+        background: #fff;
+        border-radius: 2px;
+        transition:
+          transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+          opacity 0.3s ease,
+          top 0.3s ease;
+      }
+      .burger span:nth-child(1) {
+        top: 0;
+      }
+      .burger span:nth-child(2) {
+        top: 8px;
+      }
+      .burger span:nth-child(3) {
+        top: 16px;
+      }
+      .burger.active span:nth-child(1) {
+        top: 8px;
+        transform: rotate(45deg);
+        background: #ff4d4d;
+      }
+      .burger.active span:nth-child(2) {
+        opacity: 0;
+      }
+      .burger.active span:nth-child(3) {
+        top: 8px;
+        transform: rotate(-45deg);
+        background: #ff4d4d;
+      }
+
+      body.menu-open {
+        overflow: hidden;
+      }
+
+      /* Touch-friendly: disable heavy hover transforms / cursor glow on touch devices */
+      @media (hover: none) {
+        .glass-card:hover {
+          transform: none;
+        }
+        #cursor-glow {
+          display: none;
+        }
+      }
+      /* Smaller grid on mobile */
+      @media (max-width: 640px) {
+        .cyber-grid {
+          background-size: 40px 40px;
+        }
+        .blob {
+          filter: blur(60px);
+        }
+      }
+    </style>
+  </head>
+  <body class="font-body">
+    <!-- ENTRY ANIMATION -->
+    <div id="loader">
+      <div class="loader-glass"></div>
+      <p class="mt-6 font-display tracking-[0.4em] text-sm text-white/70">
+        THE HOMIE<span class="text-accent"> GLASS</span>
+      </p>
+      <p class="mt-2 text-xs tracking-widest text-white/30">
+        INITIALIZING GLASS SYSTEMS…
+      </p>
+    </div>
+
+    <!-- CURSOR GLOW -->
+    <div
+      id="cursor-glow"
+      class="pointer-events-none fixed z-40 h-72 w-72 rounded-full"
+      style="
+        background: radial-gradient(
+          circle,
+          rgba(255, 77, 77, 0.12),
+          transparent 65%
+        );
+        transform: translate(-50%, -50%);
+        left: -300px;
+        top: -300px;
+      "
+    ></div>
+
+    <!-- NAV -->
+    <header
+      id="nav"
+      class="fixed top-0 inset-x-0 z-50 transition-all duration-500"
+    >
+      <nav
+        class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5"
+      >
+        <a
+          href="#home"
+          class="group flex items-center gap-3"
+          aria-label="The Homie Glass and Railing Inc."
+        >
+          <svg
+            width="38"
+            height="38"
+            viewBox="0 0 48 48"
+            fill="none"
+            class="shrink-0 drop-shadow-[0_0_10px_rgba(255,77,77,.6)]"
+          >
+            <defs>
+              <linearGradient
+                id="hgGrad"
+                x1="0"
+                y1="0"
+                x2="48"
+                y2="48"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop stop-color="#FF4D4D" />
+                <stop offset="1" stop-color="#7a1010" />
+              </linearGradient>
+            </defs>
+            <rect
+              x="6"
+              y="6"
+              width="36"
+              height="36"
+              rx="9"
+              stroke="url(#hgGrad)"
+              stroke-width="2.2"
+              class="opacity-90"
+            />
+            <path
+              d="M16 32V16M16 24h16M32 16v16"
+              stroke="url(#hgGrad)"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+            <rect
+              x="13"
+              y="13"
+              width="22"
+              height="22"
+              rx="4"
+              fill="#FF4D4D"
+              opacity="0.08"
+            />
+          </svg>
+          <span
+            class="font-display text-base font-black leading-tight tracking-widest sm:text-lg"
+          >
+            THE HOMIE<span class="text-accent glow-text"> ·</span
+            ><span
+              class="block text-[10px] font-medium tracking-[0.35em] text-white/45 sm:text-xs"
+              >GLASS &amp; RAILING INC.</span
+            >
+          </span>
+        </a>
+        <div class="hidden gap-9 text-sm font-medium text-white/70 lg:flex">
+          <a href="#services" class="nav-link hover:text-white">Services</a>
+          <a href="#gallery" class="nav-link hover:text-white">Gallery</a>
+          <a href="#process" class="nav-link hover:text-white">Process</a>
+          <a href="#contact" class="nav-link hover:text-white">Contact</a>
+        </div>
+        <div class="flex items-center gap-3 sm:gap-4">
+          <a
+            href="tel:+16472927866"
+            class="hidden text-sm font-semibold text-white/80 transition hover:text-accent sm:block"
+            >+1 647-292-7866</a
+          >
+          <a
+            href="#contact"
+            class="glow-btn hidden rounded-full border border-accent/60 bg-accent/10 px-5 py-2 text-sm font-semibold text-white transition sm:inline-block"
+            >Get a Quote</a
+          >
+          <button
+            id="burger-btn"
+            aria-label="Open menu"
+            aria-expanded="false"
+            class="burger lg:hidden"
+            type="button"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- MOBILE MENU -->
+    <div
+      id="mobile-menu"
+      class="fixed inset-0 z-40 flex flex-col items-center justify-center gap-8 bg-ink/95 backdrop-blur-2xl lg:hidden"
+    >
+      <div class="absolute inset-0 cyber-grid opacity-40"></div>
+      <div
+        class="blob"
+        style="
+          width: 300px;
+          height: 300px;
+          background: #ff4d4d;
+          top: -60px;
+          right: -40px;
+          opacity: 0.4;
+        "
+      ></div>
+      <a
+        href="#services"
+        class="mm-link relative font-display text-3xl font-black tracking-widest text-white/90"
+        >Services</a
+      >
+      <a
+        href="#gallery"
+        class="mm-link relative font-display text-3xl font-black tracking-widest text-white/90"
+        >Gallery</a
+      >
+      <a
+        href="#process"
+        class="mm-link relative font-display text-3xl font-black tracking-widest text-white/90"
+        >Process</a
+      >
+      <a
+        href="#contact"
+        class="mm-link relative font-display text-3xl font-black tracking-widest text-white/90"
+        >Contact</a
+      >
+      <a
+        href="#contact"
+        class="mm-cta glow-btn relative mt-2 rounded-full bg-accent px-10 py-4 font-semibold text-ink"
+        >Get a Quote</a
+      >
+      <a
+        href="tel:+16472927866"
+        class="mm-link relative mt-2 text-sm font-semibold tracking-widest text-accent"
+        >✆ +1 647-292-7866</a
+      >
+    </div>
+
+    <!-- HERO -->
+    <section
+      id="home"
+      class="relative flex min-h-screen items-center overflow-hidden"
+    >
+      <div class="absolute inset-0 cyber-grid"></div>
+      <div
+        class="blob"
+        style="
+          width: 420px;
+          height: 420px;
+          background: #ff4d4d;
+          top: -80px;
+          right: -60px;
+        "
+      ></div>
+      <div
+        class="blob"
+        style="
+          width: 380px;
+          height: 380px;
+          background: #5a0e0e;
+          bottom: -100px;
+          left: -80px;
+        "
+      ></div>
+
+      <!-- floating glass cards -->
+      <div
+        class="pointer-events-none absolute inset-0 hidden lg:block"
+        data-parallax
+      >
+        <div
+          class="glass floaty absolute right-24 top-32 w-56 rounded-2xl p-5"
+          data-depth="0.04"
+        >
+          <div class="text-xs uppercase tracking-widest text-accent">
+            Frameless
+          </div>
+          <div class="mt-2 font-display text-2xl font-bold">12mm</div>
+          <p class="mt-1 text-xs text-white/50">Tempered safety glass</p>
+        </div>
+        <div
+          class="glass floaty delay absolute bottom-28 right-44 w-52 rounded-2xl p-5"
+          data-depth="0.07"
+        >
+          <div class="text-xs uppercase tracking-widest text-accent">
+            Strength
+          </div>
+          <div class="mt-2 font-display text-2xl font-bold">5× Stronger</div>
+          <p class="mt-1 text-xs text-white/50">Than standard glass</p>
+        </div>
+        <div
+          class="glass floaty absolute left-24 bottom-40 w-48 rounded-2xl p-5"
+          data-depth="0.05"
+        >
+          <div class="text-xs uppercase tracking-widest text-accent">
+            Warranty
+          </div>
+          <div class="mt-2 font-display text-2xl font-bold">15 Yrs</div>
+          <p class="mt-1 text-xs text-white/50">On every install</p>
+        </div>
+      </div>
+
+      <div class="relative z-10 mx-auto max-w-7xl px-6 pt-28 sm:pt-24">
+        <div class="max-w-3xl reveal">
+          <div
+            class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-[10px] tracking-widest text-white/60 sm:text-xs"
+          >
+            <span class="h-2 w-2 animate-pulse rounded-full bg-accent"></span>
+            CUSTOM GLASS RAILINGS · CANADA
+          </div>
+          <h1
+            class="font-display text-4xl font-black leading-[1.08] xs:text-5xl sm:text-6xl lg:text-7xl"
+          >
+            GLASS<span class="text-accent glow-text"> ENGINEERED</span><br />FOR
+            THE FUTURE
+          </h1>
+          <p class="mt-6 max-w-xl text-base text-white/60 sm:mt-7 sm:text-lg">
+            Frameless balustrades, floating staircases and crystal-clear
+            partitions. The Homie Glass and Railing Inc. blends premium
+            materials with precision engineering for spaces built to outlast the
+            decade.
+          </p>
+          <div
+            class="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4"
+          >
+            <a
+              href="#contact"
+              class="glow-btn rounded-full bg-accent px-8 py-4 text-center font-semibold text-ink transition hover:bg-accent2"
+              >Start Your Project</a
+            >
+            <a
+              href="#gallery"
+              class="rounded-full border border-white/15 px-8 py-4 text-center font-semibold text-white transition hover:border-accent hover:text-accent"
+              >View Gallery</a
+            >
+          </div>
+          <div
+            class="mt-12 grid max-w-lg grid-cols-3 gap-4 text-center sm:mt-14 sm:gap-6"
+          >
+            <div>
+              <div
+                class="font-display text-2xl font-bold text-accent sm:text-3xl"
+                data-count="850"
+              >
+                0
+              </div>
+              <div class="text-[10px] tracking-widest text-white/40 sm:text-xs">
+                PROJECTS
+              </div>
+            </div>
+            <div>
+              <div
+                class="font-display text-2xl font-bold text-accent sm:text-3xl"
+                data-count="15"
+              >
+                0
+              </div>
+              <div class="text-[10px] tracking-widest text-white/40 sm:text-xs">
+                YEARS
+              </div>
+            </div>
+            <div>
+              <div
+                class="font-display text-2xl font-bold text-accent sm:text-3xl"
+                data-count="100"
+              >
+                0
+              </div>
+              <div class="text-[10px] tracking-widest text-white/40 sm:text-xs">
+                % CUSTOM
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="absolute bottom-8 left-1/2 -translate-x-1/2 text-xs tracking-widest text-white/30"
+      >
+        SCROLL ↓
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="border-y border-white/5 bg-panel py-4 overflow-hidden">
+      <div
+        class="marquee flex w-max gap-12 whitespace-nowrap font-display text-sm tracking-widest text-white/30"
+      >
+        <span>FRAMELESS RAILINGS</span><span class="text-accent">◆</span
+        ><span>FLOATING STAIRCASES</span><span class="text-accent">◆</span
+        ><span>GLASS PARTITIONS</span><span class="text-accent">◆</span
+        ><span>POOL FENCING</span><span class="text-accent">◆</span
+        ><span>BALCONY SYSTEMS</span><span class="text-accent">◆</span>
+        <span>FRAMELESS RAILINGS</span><span class="text-accent">◆</span
+        ><span>FLOATING STAIRCASES</span><span class="text-accent">◆</span
+        ><span>GLASS PARTITIONS</span><span class="text-accent">◆</span
+        ><span>POOL FENCING</span><span class="text-accent">◆</span
+        ><span>BALCONY SYSTEMS</span><span class="text-accent">◆</span>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section
+      id="services"
+      class="relative mx-auto max-w-7xl px-6 py-20 sm:py-28"
+    >
+      <div class="reveal mb-16 max-w-2xl">
+        <p class="mb-3 text-sm tracking-[0.3em] text-accent">/ WHAT WE BUILD</p>
+        <h2 class="font-display text-3xl font-black sm:text-4xl md:text-5xl">
+          Premium Glass Solutions
+        </h2>
+        <p class="mt-4 text-white/55">
+          Every system is custom-fabricated, laser-measured, and installed by
+          certified specialists.
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3" id="services-grid"></div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="relative bg-panel py-20 sm:py-28">
+      <div class="absolute inset-0 cyber-grid opacity-40"></div>
+      <div class="relative mx-auto max-w-7xl px-6">
+        <div
+          class="reveal mb-16 flex flex-wrap items-end justify-between gap-6"
+        >
+          <div>
+            <p class="mb-3 text-sm tracking-[0.3em] text-accent">
+              / SELECTED WORK
+            </p>
+            <h2
+              class="font-display text-3xl font-black sm:text-4xl md:text-5xl"
+            >
+              Installation Gallery
+            </h2>
+          </div>
+          <p class="max-w-sm text-white/55">
+            A glimpse into recent residential and commercial glass projects
+            across Canada.
+          </p>
+        </div>
+        <div
+          class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          id="gallery-grid"
+        ></div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" class="mx-auto max-w-7xl px-6 py-20 sm:py-28">
+      <div class="reveal mb-16 max-w-2xl">
+        <p class="mb-3 text-sm tracking-[0.3em] text-accent">/ HOW IT WORKS</p>
+        <h2 class="font-display text-3xl font-black sm:text-4xl md:text-5xl">
+          From Concept to Crystal
+        </h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-4" id="process-grid"></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="relative overflow-hidden py-20 sm:py-28">
+      <div
+        class="blob"
+        style="
+          width: 420px;
+          height: 420px;
+          background: #ff4d4d;
+          bottom: -120px;
+          left: 30%;
+          opacity: 0.35;
+        "
+      ></div>
+      <div class="relative mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2">
+        <div class="reveal">
+          <p class="mb-3 text-sm tracking-[0.3em] text-accent">/ GET STARTED</p>
+          <h2 class="font-display text-3xl font-black sm:text-4xl md:text-5xl">
+            Let's Design Your Glass
+          </h2>
+          <p class="mt-5 max-w-md text-white/55">
+            Tell us about your space. Our team responds within 24 hours with a
+            tailored consultation and quote.
+          </p>
+          <div class="mt-10 space-y-5 text-sm">
+            <a
+              href="tel:+16472927866"
+              class="flex items-center gap-4 transition hover:text-accent"
+              ><span
+                class="grid h-11 w-11 place-items-center rounded-xl border border-accent/40 bg-accent/10 text-accent"
+                >✆</span
+              >
+              <div>
+                <div class="text-white/40">Phone</div>
+                <div class="text-white">+1 647-292-7866</div>
+              </div></a
+            >
+            <div class="flex items-center gap-4">
+              <span
+                class="grid h-11 w-11 place-items-center rounded-xl border border-accent/40 bg-accent/10 text-accent"
+                >✉</span
+              >
+              <div>
+                <div class="text-white/40">Email</div>
+                <div class="text-white">hello@thehomieglass.com</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <span
+                class="grid h-11 w-11 place-items-center rounded-xl border border-accent/40 bg-accent/10 text-accent"
+                >⌖</span
+              >
+              <div>
+                <div class="text-white/40">Service Area</div>
+                <div class="text-white">Across Canada</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form id="quote-form" class="glass reveal rounded-3xl p-8">
+          <div class="grid gap-5">
+            <div>
+              <label class="mb-2 block text-xs tracking-widest text-white/50"
+                >FULL NAME</label
+              >
+              <input
+                required
+                type="text"
+                class="w-full rounded-xl border border-white/10 bg-ink/60 px-4 py-3 text-white outline-none transition focus:border-accent focus:ring-1 focus:ring-accent"
+                placeholder="John Carter"
+              />
+            </div>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label class="mb-2 block text-xs tracking-widest text-white/50"
+                  >EMAIL</label
+                >
+                <input
+                  required
+                  type="email"
+                  class="w-full rounded-xl border border-white/10 bg-ink/60 px-4 py-3 text-white outline-none transition focus:border-accent focus:ring-1 focus:ring-accent"
+                  placeholder="you@email.com"
+                />
+              </div>
+              <div>
+                <label class="mb-2 block text-xs tracking-widest text-white/50"
+                  >PHONE</label
+                >
+                <input
+                  type="tel"
+                  class="w-full rounded-xl border border-white/10 bg-ink/60 px-4 py-3 text-white outline-none transition focus:border-accent focus:ring-1 focus:ring-accent"
+                  placeholder="(000) 000-0000"
+                />
+              </div>
+            </div>
+            <div>
+              <label class="mb-2 block text-xs tracking-widest text-white/50"
+                >SERVICE</label
+              >
+              <select
+                class="w-full rounded-xl border border-white/10 bg-ink/60 px-4 py-3 text-white outline-none transition focus:border-accent focus:ring-1 focus:ring-accent"
+              >
+                <option>Frameless Railings</option>
+                <option>Glass Staircase</option>
+                <option>Glass Partitions</option>
+                <option>Pool Fencing</option>
+                <option>Balcony System</option>
+              </select>
+            </div>
+            <div>
+              <label class="mb-2 block text-xs tracking-widest text-white/50"
+                >PROJECT DETAILS</label
+              >
+              <textarea
+                rows="4"
+                class="w-full rounded-xl border border-white/10 bg-ink/60 px-4 py-3 text-white outline-none transition focus:border-accent focus:ring-1 focus:ring-accent"
+                placeholder="Tell us about your space…"
+              ></textarea>
+            </div>
+            <button
+              type="submit"
+              class="glow-btn rounded-xl bg-accent px-6 py-4 font-semibold text-ink transition hover:bg-accent2"
+            >
+              Request Free Quote →
+            </button>
+            <p id="form-msg" class="hidden text-center text-sm text-accent">
+              ✓ Thanks! We'll be in touch within 24 hours.
+            </p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/5 bg-panel py-12">
+      <div
+        class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 md:flex-row"
+      >
+        <a href="#home" class="font-display text-lg font-black tracking-widest"
+          >THE HOMIE<span class="text-accent">·</span>GLASS</a
+        >
+        <p class="text-sm text-white/40">
+          © <span id="year"></span> The Homie Glass and Railing Inc. · +1
+          647-292-7866
+        </p>
+        <div class="flex gap-5 text-white/40">
+          <a href="#" class="hover:text-accent">Instagram</a>
+          <a href="#" class="hover:text-accent">LinkedIn</a>
+          <a href="#" class="hover:text-accent">Houzz</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      /* ===== Loader ===== */
+      window.addEventListener("load", () => {
+        setTimeout(
+          () => document.getElementById("loader").classList.add("hidden"),
+          1100,
+        );
+      });
+
+      /* ===== Year ===== */
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      /* ===== Nav scroll ===== */
+      const nav = document.getElementById("nav");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 40) nav.classList.add("glass", "shadow-lg");
+        else nav.classList.remove("glass", "shadow-lg");
+      });
+
+      /* ===== Mobile menu ===== */
+      const burger = document.getElementById("burger-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const closeMenu = () => {
+        burger.classList.remove("active");
+        mobileMenu.classList.remove("open");
+        document.body.classList.remove("menu-open");
+        burger.setAttribute("aria-expanded", "false");
+      };
+      burger.addEventListener("click", () => {
+        const open = mobileMenu.classList.toggle("open");
+        burger.classList.toggle("active", open);
+        document.body.classList.toggle("menu-open", open);
+        burger.setAttribute("aria-expanded", String(open));
+      });
+      mobileMenu
+        .querySelectorAll("a")
+        .forEach((a) => a.addEventListener("click", closeMenu));
+
+      /* ===== Cursor glow ===== */
+      const cg = document.getElementById("cursor-glow");
+      window.addEventListener("mousemove", (e) => {
+        cg.style.left = e.clientX + "px";
+        cg.style.top = e.clientY + "px";
+      });
+
+      /* ===== Parallax floating cards ===== */
+      const pl = document.querySelector("[data-parallax]");
+      if (pl)
+        window.addEventListener("mousemove", (e) => {
+          const x = e.clientX / window.innerWidth - 0.5;
+          const y = e.clientY / window.innerHeight - 0.5;
+          pl.querySelectorAll("[data-depth]").forEach((el) => {
+            const d = parseFloat(el.dataset.depth) * 100;
+            el.style.transform = `translate(${x * d}px, ${y * d}px)`;
+          });
+        });
+
+      /* ===== Services ===== */
+      const services = [
+        {
+          i: "▤",
+          t: "Frameless Railings",
+          d: "Crystal-clear balustrades with hidden fixings for uninterrupted views.",
+        },
+        {
+          i: "◹",
+          t: "Glass Staircases",
+          d: "Floating treads and structural glass for a weightless, modern statement.",
+        },
+        {
+          i: "▦",
+          t: "Glass Partitions",
+          d: "Acoustic and visual separation that keeps interiors light and open.",
+        },
+        {
+          i: "◯",
+          t: "Pool Fencing",
+          d: "Code-compliant frameless pool barriers engineered for safety and style.",
+        },
+        {
+          i: "◳",
+          t: "Balcony Systems",
+          d: "Weather-sealed exterior glass railings built for Canadian climates.",
+        },
+        {
+          i: "✦",
+          t: "Custom Fabrication",
+          d: "Bespoke tempered glass cut, polished and finished to your exact spec.",
+        },
+      ];
+      document.getElementById("services-grid").innerHTML = services
+        .map(
+          (s) => `
+      <div class="glass glass-card reveal rounded-2xl p-7">
+        <div class="mb-5 grid h-12 w-12 place-items-center rounded-xl border border-accent/40 bg-accent/10 text-xl text-accent">${s.i}</div>
+        <h3 class="font-display text-xl font-bold">${s.t}</h3>
+        <p class="mt-3 text-sm text-white/55">${s.d}</p>
+        <div class="mt-5 text-sm font-semibold text-accent">Explore →</div>
+      </div>`,
+        )
+        .join("");
+
+      /* ===== Gallery (CSS-rendered glass scenes) ===== */
+      const grads = [
+        "linear-gradient(135deg,#1a1a22,#3a1414)",
+        "linear-gradient(135deg,#101018,#2a0e0e)",
+        "linear-gradient(160deg,#14141c,#401818)",
+        "linear-gradient(135deg,#0e0e14,#221015)",
+        "linear-gradient(150deg,#181820,#3a1212)",
+        "linear-gradient(135deg,#0c0c12,#301414)",
+      ];
+      const labels = [
+        "Penthouse Balustrade",
+        "Floating Staircase",
+        "Office Partition",
+        "Poolside Glass",
+        "Spiral Railing",
+        "Curved Balcony",
+      ];
+      document.getElementById("gallery-grid").innerHTML = labels
+        .map(
+          (l, i) => `
+      <div class="glass-card reveal group relative h-64 overflow-hidden rounded-2xl border border-white/10" style="background:${grads[i]}">
+        <div class="absolute inset-0 cyber-grid opacity-30"></div>
+        <div class="absolute inset-6 rounded-xl border border-white/15 bg-white/5 backdrop-blur-sm transition group-hover:border-accent/50"></div>
+        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-5">
+          <div class="text-xs tracking-widest text-accent">PROJECT 0${i + 1}</div>
+          <div class="font-display text-lg font-bold">${l}</div>
+        </div>
+      </div>`,
+        )
+        .join("");
+
+      /* ===== Process ===== */
+      const steps = [
+        { n: "01", t: "Consult", d: "On-site assessment & vision alignment." },
+        {
+          n: "02",
+          t: "Design",
+          d: "3D renders and precise laser measurement.",
+        },
+        {
+          n: "03",
+          t: "Fabricate",
+          d: "Tempered glass cut & finished in-house.",
+        },
+        {
+          n: "04",
+          t: "Install",
+          d: "Certified, clean, on-schedule installation.",
+        },
+      ];
+      document.getElementById("process-grid").innerHTML = steps
+        .map(
+          (s) => `
+      <div class="glass glass-card reveal rounded-2xl p-7">
+        <div class="font-display text-4xl font-black text-accent glow-text">${s.n}</div>
+        <h3 class="mt-4 font-display text-lg font-bold">${s.t}</h3>
+        <p class="mt-2 text-sm text-white/55">${s.d}</p>
+      </div>`,
+        )
+        .join("");
+
+      /* ===== Reveal on scroll ===== */
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+      /* ===== Counters ===== */
+      const counters = document.querySelectorAll("[data-count]");
+      const cio = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            const el = e.target,
+              target = +el.dataset.count;
+            let n = 0;
+            const step = Math.max(1, Math.round(target / 60));
+            const tick = () => {
+              n += step;
+              if (n >= target) {
+                el.textContent = target;
+              } else {
+                el.textContent = n;
+                requestAnimationFrame(tick);
+              }
+            };
+            tick();
+            cio.unobserve(el);
+          });
+        },
+        { threshold: 0.5 },
+      );
+      counters.forEach((c) => cio.observe(c));
+
+      /* ===== Form ===== */
+      document.getElementById("quote-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const msg = document.getElementById("form-msg");
+        msg.classList.remove("hidden");
+        e.target.reset();
+        setTimeout(() => msg.classList.add("hidden"), 5000);
+      });
+    </script>
+  </body>
+</html>
